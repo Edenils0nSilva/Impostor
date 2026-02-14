@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubra o Impostor</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Container principal -->
+    <div class="app">
+
+        <!-- ===== CONFIGURAÇÃO ===== -->
+        <section id="tela-configuracao" class="tela ativa">
+
+            <h1 class="titulo">
+                <img src="impostor.png" alt="Descubra o Impostor" class="logo-titulo">
+            </h1>
+
+            <div class="card">
+
+                <div class="campo">
+                    <label for="qtdJogadores">Quantidade de Jogadores</label>
+                    <input type="number" id="qtdJogadores" min="3" placeholder="Ex: 10">
+                </div>
+
+                <div class="campo">
+                    <label for="qtdImpostores">Quantidade de Impostores</label>
+                    <input type="number" id="qtdImpostores" min="1" placeholder="Ex: 2">
+                </div>
+
+                <div class="campo">
+                    <label for="palavraSecreta">Palavra Secreta</label>
+                    <input type="text" id="palavraSecreta" placeholder="Digite a palavra">
+                </div>
+
+                <div class="campo-checkbox">
+                    <input type="checkbox" id="usarNomes">
+                    <label for="usarNomes">Inserir nome dos participantes</label>
+                </div>
+
+                <div id="areaNomes" class="area-nomes">
+                </div>
+
+                <button id="btnIniciar" class="btn principal">
+                    Iniciar Jogo
+                </button>
+
+            </div>
+        </section>
+
+        <!-- =====  REVELAÇÃO ===== -->
+        <section id="tela-revelacao" class="tela">
+
+            <!-- Tela Anti Espião -->
+            <div id="antiEspiao" class="card anti-espiao">
+                <p>Passe o celular para:</p>
+                <h3 id="nomeAntiEspiao"></h3>
+                <button id="btnEstouPronto" class="btn principal">
+                    Estou Pronto
+                </button>
+            </div>
+
+            <!-- Área da Carta -->
+            <div id="areaCarta" class="oculto">
+
+                <div class="flip-container">
+                    <div class="flip-card" id="flipCard">
+
+                        <div class="face front">
+                            <p>Clique para revelar</p>
+                        </div>
+
+                        <div class="face back" id="resultadoPapel">
+                        </div>
+
+                    </div>
+                </div>
+
+                <button id="btnProximo" class="btn secundario oculto">
+                    Próximo Jogador
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="tela-final" class="tela">
+
+            <h2>Fim da Rodada</h2>
+
+            <div class="card">
+
+                <button id="btnRevelarResultados" class="btn principal">
+                    Revelar Resultados
+                </button>
+
+                <div id="listaResultados" class="lista-resultados oculto"></div>
+
+                <button id="btnNovoJogo" class="btn secundario oculto">
+                    Novo Jogo
+                </button>
+
+            </div>
+        </section>
+
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

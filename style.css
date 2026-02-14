@@ -1,0 +1,370 @@
+/* ============================= */
+/* RESET  */
+/* ============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #2a0f0f 0%, #120606 40%, #050202 100%);
+    color: #ffffff;
+    margin: 0 auto;
+}
+
+
+/* ============================= */
+/* CONTAINER PRINCIPAL */
+/* ============================= */
+.app {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    margin: 0 auto;
+}
+
+
+/* ============================= */
+/* TELAS */
+/* ============================= */
+.tela {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+    
+    
+    
+}
+
+.tela.ativa {
+    display: block;
+}
+
+
+/* ============================= */
+/* TÍTULOS */
+/* ============================= */
+.titulo {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+/* ============================= */
+/* CARD */
+/* ============================= */
+.card {
+    background: linear-gradient(145deg, #1b1b2f, #141421);
+    border-radius: 22px;
+    padding: 45px 35px;
+    width: 100%;
+    max-width: 420px;
+
+    box-shadow: 
+        0 15px 50px rgba(0, 0, 0, 0.7),
+        inset 0 0 25px rgba(255, 0, 0, 0.06);
+    border: 1px solid rgba(255, 0, 0, 0.2);
+}  
+
+.card.revelacao {
+    width: 300px;
+    height: 420px;
+    border-radius: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(255, 0, 0, 0.25);
+}
+.card h2 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.card span,
+.card strong {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff3b3b;
+}
+
+/* ============================= */
+/* CAMPOS */
+/* ============================= */
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.campo label {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.campo input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.area-nomes {
+    margin-bottom: 15px;
+}
+
+
+/* ============================= */
+/* BOTÕES */
+/* ============================= */
+.btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.btn.principal {
+    background: linear-gradient(90deg, #7a0000, #ff1a1a);
+    border: none;
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+.btn.principal:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+}
+
+.btn.secundario {
+    background: #2a2a40;
+    color: #ffffff;
+    border: 1px solid #444;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn.secundario:hover {
+    background: #3a3a5a;
+}
+
+
+/* ============================= */
+/* RESULTADO */
+/* ============================= */
+.resultado {
+    margin-top: 20px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.oculto {
+    display: none;
+}
+
+
+/* ============================= */
+/* ANIMAÇÕES */
+/* ============================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================= */
+/* RESPONSIVIDADE */
+/* ============================= */
+@media (min-width: 768px) {
+    .app {
+        max-width: 600px;
+    }
+
+    .titulo {
+        font-size: 2rem;
+    }
+}
+
+.lista-resultados {
+    margin-top: 15px;
+    text-align: left;
+}
+
+.lista-resultados p {
+    margin-bottom: 8px;
+    padding: 8px;
+    background: #3b3b5a;
+    border-radius: 8px;
+}
+
+
+.flip-container {
+    perspective: 1200px;
+    margin: 30px 0;
+}
+
+.flip-card {
+    width: 300px;
+    height: 200px;
+    margin: auto;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.4,2,.3,1);
+    cursor: pointer;
+}
+
+.flip-card.virado {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8em;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px;
+}
+
+.front {
+    background: linear-gradient(145deg, #1b1b2f, #11111c);
+    border: 1px solid rgba(255, 0, 0, 0.15);
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.7),
+        inset 0 0 20px rgba(255, 0, 0, 0.05);
+    color: #ff4d4d;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.back {
+    background: linear-gradient(145deg, #2a0f0f, #150707);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    transform: rotateY(180deg);
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(255, 0, 0, 0.3);
+}
+.anti-espiao h3 {
+    color: #ff3c3c;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+}
+.logo-titulo {
+    max-width: 320px;
+    width: 90%;
+    height: auto;
+    display: block;
+    margin: 30px auto;
+    filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.6));
+}
+input {
+    background: #1c1c2e;
+    border: 1px solid #3a1a1a;
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #ff2e2e;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+#btnProximo {
+    background: linear-gradient(90deg, #7a0000, #ff1a1a);
+    border: none;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+    margin-top: 20px;
+}
+
+#btnProximo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+}
+#btnEstouPronto {
+    background: linear-gradient(90deg, #550000, #cc0000);
+    border: none;
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.4);
+}
+
+#btnEstouPronto:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+}
+
+#tela-revelacao.ativa,
+#tela-proximo.ativa,
+#tela-final.ativa {
+    display: flex;
+    justify-content: center;
+    flex-direction: column; 
+    align-items: center;
+    height: 100vh;
+}
+#tela-final .card {
+    width: 95%;
+    max-width: 450px;
+    padding: 50px 35px;
+}
